@@ -47,50 +47,50 @@ int main() {
 	const int map_weight = 200;
 	auto frame_delay = std::chrono::milliseconds(0);
 	
-	biv::OSControlSettings* control_settings = nullptr;
-	biv::KeyBoard* keyboard = nullptr;
+	pve::OSControlSettings* control_settings = nullptr;
+	pve::KeyBoard* keyboard = nullptr;
 	#ifdef WINDOWS_CONSOLE
-		control_settings = new biv::WindowsControlSettings();
-		keyboard = new biv::WindowsKeyBoard();
+		control_settings = new pve::WindowsControlSettings();
+		keyboard = new pve::WindowsKeyBoard();
 		frame_delay = std::chrono::milliseconds(10);
 	#elif defined(LINUX_CONSOLE)
-		control_settings = new biv::LinuxControlSettings(map_height, map_weight);
-		keyboard = new biv::LinuxKeyboard();
+		control_settings = new pve::LinuxControlSettings(map_height, map_weight);
+		keyboard = new pve::LinuxKeyboard();
 		frame_delay = std::chrono::milliseconds(50);
 	#endif
 	
 	control_settings->init();
 	keyboard->on();
 	
-	biv::Game game;
-	biv::UIFactory* ui_factory = new biv::ConsoleUIFactory(&game);
-	biv::GameMap* game_map = ui_factory->get_game_map(map_height, map_weight);
-	biv::GameLevel* game_level = new biv::FirstLevel(ui_factory);
-	biv::Mario* mario = ui_factory->get_mario();
+	pve::Game game;
+	pve::UIFactory* ui_factory = new pve::ConsoleUIFactory(&game);
+	pve::GameMap* game_map = ui_factory->get_game_map(map_height, map_weight);
+	pve::GameLevel* game_level = new pve::FirstLevel(ui_factory);
+	pve::Mario* mario = ui_factory->get_mario();
 	
-	biv::UserInput user_input;
+	pve::UserInput user_input;
 	do {
 		// 2. Получение пользовательского ввода	
 		user_input = keyboard->get_user_input();
 		switch (user_input) {
-			case biv::UserInput::MAP_LEFT:
+			case pve::UserInput::MAP_LEFT:
 				mario->move_map_left();
 				if (!game.check_static_collisions(mario)) {
 					game.move_map_left();
 				}
 				mario->move_map_right();
 				break;
-			case biv::UserInput::MAP_RIGHT:
+			case pve::UserInput::MAP_RIGHT:
 				mario->move_map_right();
 				if (!game.check_static_collisions(mario)) {
 					game.move_map_right();
 				}
 				mario->move_map_left();
 				break;
-			case biv::UserInput::MARIO_JUMP:
+			case pve::UserInput::MARIO_JUMP:
 				mario->jump();
 				break;
-			case biv::UserInput::EXIT:
+			case pve::UserInput::EXIT:
 				game.finish();
 				break;
 		}

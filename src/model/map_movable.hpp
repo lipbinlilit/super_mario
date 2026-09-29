@@ -1,6 +1,6 @@
 #pragma once
 
-namespace biv {
+namespace pve {
 	class MapMovable {
 		public: 
 			static const int MAP_STEP = 1;

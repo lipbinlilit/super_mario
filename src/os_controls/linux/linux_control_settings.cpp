@@ -2,7 +2,7 @@
 
 #include <ncurses.h>
 
-using biv::LinuxControlSettings;
+using pve::LinuxControlSettings;
 
 LinuxControlSettings::LinuxControlSettings(const int height, const int width)
 : height(height), width(width) {}

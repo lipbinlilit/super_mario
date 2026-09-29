@@ -1,6 +1,6 @@
 #pragma once
 
-namespace biv {
+namespace pve {
 	struct Speed {
 		float v;
 		float h;

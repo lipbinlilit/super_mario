@@ -1,6 +1,6 @@
 #pragma once
 
-namespace biv {
+namespace pve {
 	class OSControlSettings {
 		public:
 			virtual void init() = 0;

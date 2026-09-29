@@ -2,9 +2,9 @@
 
 #include <ncurses.h>
 
-using biv::LinuxKeyboard;
+using pve::LinuxKeyboard;
 	
-biv::UserInput LinuxKeyboard::get_user_input() {
+pve::UserInput LinuxKeyboard::get_user_input() {
 	int c = getch();
 	
 	switch (c) {

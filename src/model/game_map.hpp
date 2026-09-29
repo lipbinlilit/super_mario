@@ -1,6 +1,6 @@
 #pragma once
 
-namespace biv {
+namespace pve {
 	class GameMap {
 		protected:
 			const int height;

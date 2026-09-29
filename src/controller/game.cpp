@@ -2,7 +2,7 @@
 
 #include <algorithm>
 
-using biv::Game;
+using pve::Game;
 
 Game::Game() {}
 

@@ -2,7 +2,7 @@
 
 #include <string>
 
-namespace biv {
+namespace pve {
 	std::string format_string(const std::string& format);
 
 	template<typename T, typename... Args>
