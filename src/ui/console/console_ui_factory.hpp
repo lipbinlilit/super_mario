@@ -8,6 +8,7 @@
 #include "console_money.hpp"
 #include "console_ship.hpp"
 #include "ui_factory.hpp"
+#include "console_jumping_enemy.hpp"
 
 namespace pve {
 	class ConsoleUIFactory : public UIFactory {
@@ -19,6 +20,7 @@ namespace pve {
 			ConsoleMario* mario = nullptr;
 			std::vector<ConsoleEnemy*> enemies;
 			std::vector<ConsoleMoney*> moneys;
+			std::vector<ConsoleJumpingEnemy*> jumping_enemies;
 
 		public:
 			ConsoleUIFactory(Game* game);
@@ -28,6 +30,9 @@ namespace pve {
 				const Coord& top_left, const int width, const int height
 			) override;
 			void create_enemy(
+				const Coord& top_left, const int width, const int height
+			) override;
+			void create_jumping_enemy(
 				const Coord& top_left, const int width, const int height
 			) override;
 			void create_full_box(
