@@ -1,0 +1,12 @@
+#include "console_jumping_enemy.hpp"
+
+using pve::ConsoleJumpingEnemy;
+
+ConsoleJumpingEnemy::ConsoleJumpingEnemy(const Coord& top_left, const int width, const int height) :
+	JumpingEnemy(top_left, width, height), ConsoleUIObjectRectAdapter(this) {
+
+}
+
+char ConsoleJumpingEnemy::get_brush() const noexcept {
+	return 'W';
+}
