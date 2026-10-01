@@ -5,6 +5,7 @@ target_sources(${PROJECT_NAME}
 		mario.cpp
 		money.cpp
 		jumping_enemy.cpp
+		flying_enemy.cpp
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE
