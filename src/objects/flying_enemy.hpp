@@ -1,0 +1,25 @@
+#pragma once
+#include "collisionable.hpp"
+#include "movable.hpp"
+#include "rect_map_movable_adapter.hpp"
+#include "rect.hpp"
+#include "speed.hpp"
+
+namespace pve {
+	class FlyingEnemy : public RectMapMovableAdapter, public Movable, public Collisionable {
+	public:
+		FlyingEnemy(const Coord& top_left, const int width, const int height);
+
+		Rect get_rect() const noexcept;
+		Speed get_speed() const noexcept;
+
+		void process_horizontal_static_collision(Rect*) noexcept override;
+		void process_mario_collision(Collisionable*) noexcept override;
+		void process_vertical_static_collision(Rect*) noexcept override;
+
+	private:
+		Coord start_pos;
+		int amplitude;
+		int x_direction;
+	};
+}
