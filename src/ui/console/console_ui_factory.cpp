@@ -1,5 +1,6 @@
 #include "console_ui_factory.hpp"
 #include "ui_objects/console_jumping_enemy.hpp"
+#include "ui_objects/console_flying_enemy.hpp"
 
 using pve::ConsoleUIFactory;
 
@@ -15,6 +16,7 @@ void ConsoleUIFactory::clear_data() {
 	ships.clear();
 	enemies.clear();
 	jumping_enemies.clear();
+	flying_enemies.clear();
 	moneys.clear();
 }
 
@@ -48,6 +50,17 @@ void ConsoleUIFactory::create_jumping_enemy(
 	game->add_movable(jumping_enemy);
 	game->add_collisionable(jumping_enemy);
 	game_map->add_obj(jumping_enemy);
+}
+
+void ConsoleUIFactory::create_flying_enemy(
+	const Coord& top_left, const int width, const int height
+) {
+	ConsoleFlyingEnemy* flying_enemy = new ConsoleFlyingEnemy(top_left, width, height);
+	flying_enemies.push_back(flying_enemy);
+	game->add_map_movable(flying_enemy);
+	game->add_movable(flying_enemy);
+	game->add_collisionable(flying_enemy);
+	game_map->add_obj(flying_enemy);
 }
 
 void ConsoleUIFactory::create_full_box(
