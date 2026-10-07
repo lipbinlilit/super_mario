@@ -49,4 +49,7 @@ void FirstLevel::init_data() {
 
 	ui_factory->create_jumping_enemy({ 50, 5 }, 3, 2);
 	ui_factory->create_jumping_enemy({ 110, 5 }, 3, 2);
+
+	ui_factory->create_flying_enemy({ 110, 15 }, 3, 2);
+	ui_factory->create_flying_enemy({ 190, 18 }, 3, 2);
 }

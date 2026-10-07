@@ -18,6 +18,9 @@ namespace pve {
 		void process_vertical_static_collision(Rect*) noexcept override;
 
 		void move_horizontally() noexcept override;
+		void move_vertically() noexcept override;
+		void move_map_left() noexcept override;
+		void move_map_right() noexcept override;
 	private:
 		Coord start_pos;
 		int amplitude;

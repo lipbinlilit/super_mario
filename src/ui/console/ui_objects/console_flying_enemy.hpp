@@ -3,7 +3,7 @@
 #include "flying_enemy.hpp"
 
 namespace pve {
-	class ConsoleFlyingEnemy: public FlyingEnemy,public ConsoleUIObjectRectAdapter {
+	class ConsoleFlyingEnemy: public FlyingEnemy, public ConsoleUIObjectRectAdapter {
 	public:
 		ConsoleFlyingEnemy(const Coord& top_left, const int width, const int height);
 		char get_brush() const noexcept override;

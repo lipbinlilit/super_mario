@@ -43,3 +43,19 @@ void FlyingEnemy::move_horizontally() noexcept {
 		hspeed *= -1;
 	}
 }
+
+void FlyingEnemy::move_vertically() noexcept {
+	if (!is_active_) {
+		Movable::move_vertically();
+	}
+}
+
+void FlyingEnemy::move_map_left() noexcept {
+	RectMapMovableAdapter::move_map_left();
+	start_pos.x -= MapMovable::MAP_STEP;
+}
+
+void FlyingEnemy::move_map_right() noexcept {
+	RectMapMovableAdapter::move_map_right();
+	start_pos.x += MapMovable::MAP_STEP;
+}
