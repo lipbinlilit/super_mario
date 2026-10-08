@@ -10,6 +10,7 @@
 #include "ui_factory.hpp"
 #include "console_jumping_enemy.hpp"
 #include "console_flying_enemy.hpp"
+#include "console_movable_platform.hpp"
 
 namespace pve {
 	class ConsoleUIFactory : public UIFactory {
@@ -23,6 +24,7 @@ namespace pve {
 			std::vector<ConsoleMoney*> moneys;
 			std::vector<ConsoleJumpingEnemy*> jumping_enemies;
 			std::vector<ConsoleFlyingEnemy*> flying_enemies;
+			std::vector<ConsoleMovablePlatform*> movable_platforms;
 
 		public:
 			ConsoleUIFactory(Game* game);
@@ -38,6 +40,9 @@ namespace pve {
 				const Coord& top_left, const int width, const int height
 			) override;
 			void create_flying_enemy(
+				const Coord& top_left, const int width, const int height
+			) override;
+			void create_movable_platform(
 				const Coord& top_left, const int width, const int height
 			) override;
 			void create_full_box(

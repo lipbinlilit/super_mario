@@ -17,6 +17,8 @@ void ConsoleUIFactory::clear_data() {
 	enemies.clear();
 	jumping_enemies.clear();
 	flying_enemies.clear();
+	movable_platforms.clear();
+
 	moneys.clear();
 }
 
@@ -61,6 +63,17 @@ void ConsoleUIFactory::create_flying_enemy(
 	game->add_movable(flying_enemy);
 	game->add_collisionable(flying_enemy);
 	game_map->add_obj(flying_enemy);
+}
+
+void ConsoleUIFactory::create_movable_platform(
+	const Coord& top_left, const int width, const int height
+) {
+	ConsoleMovablePlatform* movable_platform = new ConsoleMovablePlatform(top_left, width, height);
+	movable_platforms.push_back(movable_platform);
+	game->add_map_movable(movable_platform);
+	game->add_movable(movable_platform);
+	game->add_collisionable(movable_platform);
+	game_map->add_obj(movable_platform);
 }
 
 void ConsoleUIFactory::create_full_box(
