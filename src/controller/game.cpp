@@ -22,6 +22,18 @@ void Game::add_movable(Movable* obj) {
 	movable_objs.push_back(obj);
 }
 
+void Game::add_platform(Collisionable* obj) {
+	platform_objs.push_back(obj);
+}
+
+void Game::add_enemy(Collisionable* obj) {
+	enemy_objs.push_back(obj);
+}
+
+void Game::add_shield(Collisionable* obj) {
+	shield_objs.push_back(obj);
+}
+
 void Game::add_static_obj(Rect* obj) {
 	static_objs.push_back(obj);
 }
@@ -37,11 +49,46 @@ void Game::check_horizontally_static_collisions() noexcept {
 	}
 }
 
+void Game::check_mario_platform_collision() noexcept {
+	for (Collisionable* platform: platform_objs) {
+		if (platform->has_collision(mario)) {
+			mario->process_platform_collision(platform);
+		}
+	}
+}
+
+void Game::check_mario_shield_collision() {
+	for (int i = 0; i < shield_objs.size(); i++) {
+		Collisionable* shield = shield_objs[i];
+		if (shield->has_collision(mario)) {
+			shield->process_mario_collision(mario);
+			mario->set_shield(true);
+			remove_collisionable(shield);
+			shield_objs[i] = shield_objs.back();
+			shield_objs.pop_back();
+			i--;
+		}
+	}
+}
+
 void Game::check_mario_collision() {
 	for (int i = 0; i < collisionable_objs.size(); i++) {
 		Collisionable* obj = collisionable_objs[i];
 		if (obj->has_collision(mario)) {
-			obj->process_mario_collision(mario);
+			bool is_enemy = false;
+			for (Collisionable* enemy : enemy_objs) {
+				if (enemy == obj) {
+					is_enemy = true;
+					break;
+				}
+			}
+
+			if (mario->has_shield() && is_enemy) {
+				obj->kill();
+			} else {
+				obj->process_mario_collision(mario);
+			}
+
 			if (!mario->is_active()) {
 				break;
 			} else if (!obj->is_active()) {
@@ -130,10 +177,21 @@ void Game::remove_movable(Movable* obj) {
 	remove_obj(movable_objs, obj);
 }
 
+void Game::remove_platform(Collisionable* obj) {
+	remove_obj(platform_objs, obj);
+}
+
+void Game::remove_shield(Collisionable* obj) {
+	remove_obj(shield_objs, obj);
+}
+
 void Game::remove_objs() {
 	collisionable_objs.clear();
 	map_movable_objs.clear();
 	movable_objs.clear();
+	platform_objs.clear();
+	shield_objs.clear();
+	enemy_objs.clear();
 	static_objs.clear();
 	remove_mario();
 }

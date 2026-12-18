@@ -8,3 +8,5 @@
 *.o
 
 build_*/
+.vscode/
+.vs/

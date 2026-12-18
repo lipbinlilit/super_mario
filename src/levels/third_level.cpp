@@ -18,6 +18,7 @@ void ThirdLevel::init_data() {
 	ui_factory->create_mario({ 70, 10 }, 3, 3);
 
 	ui_factory->create_ship({ 60, 25 }, 30, 2);
+	ui_factory->create_shield_box({ 75, 15 }, 5, 3);
 	ui_factory->create_ship({ 100, 25 }, 20, 2);
 	ui_factory->create_ship({ 130, 20 }, 10, 7);
 	ui_factory->create_ship({ 150, 25 }, 30, 2);

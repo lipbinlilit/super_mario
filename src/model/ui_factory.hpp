@@ -31,9 +31,13 @@ namespace pve {
 				const Coord& top_left, const int width, const int height) = 0;
 			virtual void create_full_box(
 				const Coord& top_left, const int width, const int height) = 0;
+			virtual void create_shield_box(
+				const Coord& top_left, const int width, const int height) = 0;
 			virtual void create_mario(
 				const Coord& top_left, const int width, const int height) = 0;
 			virtual void create_money(
+				const Coord& top_left, const int width, const int height) = 0;
+			virtual void create_shield(
 				const Coord& top_left, const int width, const int height) = 0;
 			virtual void create_ship(
 				const Coord& top_left, const int width, const int height) = 0;

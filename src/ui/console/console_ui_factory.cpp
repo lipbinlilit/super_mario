@@ -13,13 +13,14 @@ void ConsoleUIFactory::clear_data() {
 	mario = nullptr;
 	boxes.clear();
 	full_boxes.clear();
+	shield_boxes.clear();
 	ships.clear();
 	enemies.clear();
 	jumping_enemies.clear();
 	flying_enemies.clear();
 	movable_platforms.clear();
-
 	moneys.clear();
+	shields.clear();
 }
 
 void ConsoleUIFactory::create_box(
@@ -40,6 +41,7 @@ void ConsoleUIFactory::create_enemy(
 	game->add_map_movable(enemy);
 	game->add_movable(enemy);
 	game->add_collisionable(enemy);
+	game->add_enemy(enemy);
 	game_map->add_obj(enemy);
 }
 
@@ -51,6 +53,7 @@ void ConsoleUIFactory::create_jumping_enemy(
 	game->add_map_movable(jumping_enemy);
 	game->add_movable(jumping_enemy);
 	game->add_collisionable(jumping_enemy);
+	game->add_enemy(jumping_enemy);
 	game_map->add_obj(jumping_enemy);
 }
 
@@ -62,6 +65,7 @@ void ConsoleUIFactory::create_flying_enemy(
 	game->add_map_movable(flying_enemy);
 	game->add_movable(flying_enemy);
 	game->add_collisionable(flying_enemy);
+	game->add_enemy(flying_enemy);
 	game_map->add_obj(flying_enemy);
 }
 
@@ -73,6 +77,7 @@ void ConsoleUIFactory::create_movable_platform(
 	game->add_map_movable(movable_platform);
 	game->add_movable(movable_platform);
 	game->add_collisionable(movable_platform);
+	game->add_platform(movable_platform);
 	game_map->add_obj(movable_platform);
 }
 
@@ -85,6 +90,17 @@ void ConsoleUIFactory::create_full_box(
 	game->add_map_movable(full_box);
 	game->add_static_obj(full_box);
 	game_map->add_obj(full_box);
+}
+
+void ConsoleUIFactory::create_shield_box(
+	const Coord& top_left, const int width, const int height
+) {
+	ConsoleShieldBox* shield_box = new ConsoleShieldBox(top_left, width, height, this);
+	shield_boxes.push_back(shield_box);
+	game->add_collisionable(shield_box);
+	game->add_map_movable(shield_box);
+	game->add_static_obj(shield_box);
+	game_map->add_obj(shield_box);
 }
 
 void ConsoleUIFactory::create_mario(
@@ -113,6 +129,18 @@ void ConsoleUIFactory::create_money(
 	game->add_movable(money);
 	game->add_collisionable(money);
 	game_map->add_obj(money);
+}
+
+void ConsoleUIFactory::create_shield(
+	const Coord& top_left, const int width, const int height
+) {
+	ConsoleShield* shield = new ConsoleShield(top_left, width, height);
+	shields.push_back(shield);
+	game->add_map_movable(shield);
+	game->add_movable(shield);
+	game->add_collisionable(shield);
+	game->add_shield(shield);
+	game_map->add_obj(shield);
 }
 
 void ConsoleUIFactory::create_ship(

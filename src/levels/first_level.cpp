@@ -25,7 +25,7 @@ void FirstLevel::init_data() {
 	ui_factory->create_ship({20, 25}, 40, 2);
 	
 	ui_factory->create_full_box({30, 15}, 5, 3);
-	ui_factory->create_full_box({50, 15}, 5, 3);
+	ui_factory->create_shield_box({50, 15}, 5, 3);
 	
 	ui_factory->create_ship({60, 20}, 40, 7);
 	

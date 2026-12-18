@@ -9,6 +9,8 @@ target_sources(${PROJECT_NAME}
 		console_jumping_enemy.cpp
 		console_flying_enemy.cpp
 		console_movable_platform.cpp
+		console_shield.cpp
+		console_shield_box.cpp
 )
 
 target_include_directories(${PROJECT_NAME} PRIVATE

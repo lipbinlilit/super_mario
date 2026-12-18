@@ -19,6 +19,9 @@ namespace pve {
 			std::vector<Rect*> static_objs;
 			std::vector<Collisionable*> collisionable_objs;
 			std::vector<Movable*> movable_objs;
+			std::vector<Collisionable*> platform_objs;
+			std::vector<Collisionable*> shield_objs;
+			std::vector<Collisionable*> enemy_objs;
 			
 			Mario* mario = nullptr;
 			
@@ -32,10 +35,15 @@ namespace pve {
 			void add_map_movable(MapMovable*);
 			void add_mario(Mario*);
 			void add_movable(Movable*);
+			void add_platform(Collisionable*);
+			void add_enemy(Collisionable*);
+			void add_shield(Collisionable*);
 			void add_static_obj(Rect*);
 			
 			void check_horizontally_static_collisions() noexcept;
 			void check_mario_collision();
+			void check_mario_platform_collision() noexcept;
+			void check_mario_shield_collision();
 			bool check_static_collisions(Collisionable* obj) const noexcept;
 			void check_vertically_static_collisions() noexcept;
 			
@@ -53,6 +61,8 @@ namespace pve {
 			void remove_map_movable(MapMovable*);
 			void remove_mario() noexcept;
 			void remove_movable(Movable*);
+			void remove_platform(Collisionable*);
+			void remove_shield(Collisionable*);
 			void remove_objs();
 			void remove_static_obj(Rect*);
 			

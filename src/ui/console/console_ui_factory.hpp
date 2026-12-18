@@ -11,6 +11,8 @@
 #include "console_jumping_enemy.hpp"
 #include "console_flying_enemy.hpp"
 #include "console_movable_platform.hpp"
+#include "console_shield.hpp"
+#include "console_shield_box.hpp"
 
 namespace pve {
 	class ConsoleUIFactory : public UIFactory {
@@ -18,10 +20,12 @@ namespace pve {
 			ConsoleGameMap* game_map = nullptr;
 			std::vector<ConsoleBox*> boxes;
 			std::vector<ConsoleFullBox*> full_boxes;
+			std::vector<ConsoleShieldBox*> shield_boxes;
 			std::vector<ConsoleShip*> ships;
 			ConsoleMario* mario = nullptr;
 			std::vector<ConsoleEnemy*> enemies;
 			std::vector<ConsoleMoney*> moneys;
+			std::vector<ConsoleShield*> shields;
 			std::vector<ConsoleJumpingEnemy*> jumping_enemies;
 			std::vector<ConsoleFlyingEnemy*> flying_enemies;
 			std::vector<ConsoleMovablePlatform*> movable_platforms;
@@ -48,10 +52,16 @@ namespace pve {
 			void create_full_box(
 				const Coord& top_left, const int width, const int height
 			) override;
+			void create_shield_box(
+				const Coord& top_left, const int width, const int height
+			) override;
 			void create_mario(
 				const Coord& top_left, const int width, const int height
 			) override;
 			void create_money(
+				const Coord& top_left, const int width, const int height
+			) override;
+			void create_shield(
 				const Coord& top_left, const int width, const int height
 			) override;
 			void create_ship(

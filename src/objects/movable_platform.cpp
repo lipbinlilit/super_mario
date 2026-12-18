@@ -30,13 +30,7 @@ void MovablePlatform::process_vertical_static_collision(Rect*) noexcept {
 }
 
 void MovablePlatform::process_mario_collision(Collisionable* mario) noexcept {
-	Movable* movable_mario = dynamic_cast<Movable*>(mario);
-	if (movable_mario != nullptr) {
-		if (movable_mario->get_vspeed() > 0) {
-			mario->process_vertical_static_collision(this);
-		}
-		movable_mario->move_horizontal_offset(hspeed);
-	}
+
 }
 
 void MovablePlatform::move_horizontally() noexcept{
